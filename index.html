@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONARA AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 18px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #292929;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:#d6ad62}
+.status{font-size:11px;color:#aaa}
+main{padding:20px;max-width:700px;margin:auto}
+h1{font-size:30px;margin-bottom:8px}
+.gold{color:#d6ad62}
+.subtitle{color:#aaa;line-height:1.5}
+.card{
+ background:#151515;border:1px solid #333;
+ border-radius:15px;padding:18px;margin-top:22px;
+}
+.card h3{margin-top:0}
+button{
+ background:#d6ad62;color:#111;border:0;
+ padding:13px 17px;border-radius:9px;
+ font-weight:bold;cursor:pointer;
+}
+input,textarea,select{
+ width:100%;padding:14px;background:#090909;
+ color:white;border:1px solid #444;
+ border-radius:9px;margin:8px 0 15px;
+}
+.chat{
+ height:280px;overflow-y:auto;
+ background:#090909;border:1px solid #333;
+ border-radius:10px;padding:12px;margin-bottom:12px;
+}
+.message{padding:11px;margin:9px 0;border-radius:10px;line-height:1.5}
+.ai{background:#242019;border-left:3px solid #d6ad62}
+.user{background:#292929;text-align:right}
+.send{display:flex;gap:8px}
+.send input{margin:0}
+.send button{min-width:75px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{
+ background:#202020;border:1px solid #444;
+ padding:15px;border-radius:10px;text-align:center;
+ color:#eee;cursor:pointer;
+}
+.option:focus,.option:hover{border-color:#d6ad62}
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SONARA.</div>
+ <div class="status">● YOUR AI STUDIO</div>
+</header>
+
+<main>
+ <h1>Make Music.<br><span class="gold">Create Your Sound.</span></h1>
+ <p class="subtitle">Your personal AI music producer. Let's turn your ideas into music.</p>
+
+ <div class="card">
+  <h3>🎧 Start a New Project</h3>
+  <label>What type of music are we creating?</label>
+  <select id="genre">
+   <option>Afrobeats</option>
+   <option>Amapiano</option>
+   <option>Hip-Hop</option>
+   <option>R&B</option>
+   <option>Jazz</option>
+   <option>Gospel</option>
+   <option>Dancehall</option>
+   <option>Other</option>
+  </select>
+  <label>Song title (optional)</label>
+  <input id="song" placeholder="Give your song a name">
+  <button onclick="startProject()">ENTER STUDIO →</button>
+ </div>
+
+ <div class="card">
+  <h3>🎙️ Your Production Room</h3>
+  <div class="chat" id="chat">
+   <div class="message ai">
+    <b class="gold">SONARA PRODUCER</b><br>
+    Welcome to your studio! I'm ready to work with you. Tell me your music ideas, and we'll develop them step by step.
+   </div>
+  </div>
+  <div class="send">
+   <input id="message" placeholder="Talk to your producer...">
+   <button onclick="sendMessage()">SEND</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>🎼 What are we working on?</h3>
+  <div class="options">
+   <div class="option" onclick="choose('Lyrics and songwriting')">✍️ Lyrics</div>
+   <div class="option" onclick="choose('Melody development')">🎵 Melody</div>
+   <div class="option" onclick="choose('Beats and production')">🥁 Beats</div>
+   <div class="option" onclick="choose('Vocal arrangement')">🎤 Vocals</div>
+  </div>
+ </div>
+</main>
+
+<footer>SONARA AI STUDIO · YOUR SOUND, YOUR VISION.</footer>
+
+<script>
+function addMessage(text,type){
+ const chat=document.getElementById('chat');
+ const div=document.createElement('div');
+ div.className='message '+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById('message');
+ const text=input.value.trim();
+ if(!text)return;
+ addMessage(text,'user');
+ input.value='';
+ addMessage("I've received your idea! This is our first studio preview. The full AI producer connection will be added next, so we can collaborate on your music in real time.",'ai');
+}
+
+function choose(topic){
+ document.getElementById('message').value=topic;
+ sendMessage();
+}
+
+function startProject(){
+ const genre=document.getElementById('genre').value;
+ const song=document.getElementById('song').value;
+ addMessage("New project: "+genre+(song?" | "+song:""),'user');
+ addMessage("Your "+genre+" project is ready to develop. Let's start by discussing the sound and feeling you want for this song.",'ai');
+ document.getElementById('chat').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+  </html>
+  
