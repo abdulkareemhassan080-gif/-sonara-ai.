@@ -1,5 +1,103 @@
-For the description, write:
 
-MELOFORGE AI – Your personal AI music producer. Create songs, develop melodies, improve lyrics and build your sound step by step.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MELOFORGE AI - Your Music Producer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b14;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;border-bottom:1px solid #292b3c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:#a78bfa}
+.logo span{color:white}
+main{max-width:850px;margin:auto;padding:30px 18px}
+h1{font-size:34px;margin-bottom:8px}
+.sub{color:#a5a8b9;line-height:1.6}
+.card{background:#151929;border:1px solid #30344a;border-radius:16px;padding:20px;margin-top:24px}
+label{display:block;margin:17px 0 8px}
+select,input,textarea{width:100%;padding:14px;background:#0b1020;border:1px solid #3b4059;border-radius:9px;color:white;font-size:15px}
+button{background:#8b5cf6;color:white;border:0;padding:14px 20px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
+.full{width:100%;margin-top:18px}
+.chat{height:230px;overflow:auto;background:#0b1020;padding:15px;border-radius:10px;color:#ddd;line-height:1.6}
+.message{margin:12px 0;padding:10px;border-radius:8px;background:#171d30}
+.user{border-left:3px solid #a78bfa}
+.producer{border-left:3px solid #38bdf8}
+.small{font-size:12px;color:#9297aa;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MELO<span>FORGE</span> AI</div>
+<div>🎵 YOUR STUDIO</div>
+</header>
+<main>
+<h1>Let's Make Music.</h1>
+<p class="sub">Your personal AI music producer. Bring your ideas, and let's turn them into music, step by step.</p>
 
-Then continue creating the file named `index.html`. 🔥
+<div class="card">
+<h2>🎧 Create a New Project</h2>
+<label>Choose your music genre</label>
+<select id="genre">
+<option>Afrobeats</option>
+<option>Afropop</option>
+<option>Hip-hop</option>
+<option>R&B</option>
+<option>Jazz</option>
+<option>Amapiano</option>
+<option>Dancehall</option>
+<option>Gospel</option>
+<option>Other</option>
+</select>
+<label>What are we working on?</label>
+<select id="task">
+<option>Creating a new song</option>
+<option>Writing lyrics</option>
+<option>Creating a melody</option>
+<option>Building a chorus</option>
+<option>Song arrangement</option>
+<option>Improving an existing song</option>
+</select>
+<button class="full" onclick="startProject()">START PROJECT →</button>
+</div>
+
+<div class="card">
+<h2>💬 Producer Room</h2>
+<p class="sub">Discuss your ideas with your music producer.</p>
+<div class="chat" id="chat">
+<div class="message producer">🎹 MELOFORGE: Welcome to the studio! What sound are we creating today?</div>
+</div>
+<label>Your message</label>
+<textarea id="message" rows="3" placeholder="Describe your song idea..."></textarea>
+<button class="full" onclick="sendMessage()">SEND MESSAGE →</button>
+</div>
+
+<div class="small">MELOFORGE AI © 2026 · YOUR SOUND, YOUR CREATION.</div>
+</main>
+
+<script>
+function addMessage(content,type){
+let chat=document.getElementById("chat");
+let div=document.createElement("div");
+div.className="message "+type;
+div.textContent=content;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+function startProject(){
+let genre=document.getElementById("genre").value;
+let task=document.getElementById("task").value;
+addMessage("You selected: "+genre+" — "+task,"user");
+addMessage("🎹 MELOFORGE: Your "+genre+" project is ready. Tell me the idea, mood or story behind your music. Let's develop it together!","producer");
+}
+function sendMessage(){
+let box=document.getElementById("message");
+let message=box.value.trim();
+if(!message)return;
+addMessage("You: "+message,"user");
+addMessage("🎹 MELOFORGE: Your idea has been received. Our next step is connecting the real AI producer so we can work together on your music.","producer");
+box.value="";
+}
+</script>
+</body>
+</html>
